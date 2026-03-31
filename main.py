@@ -5,9 +5,6 @@ def register(login, password, email):
     if not login:
         return "Ошибка: пустой логин"
 
-    if len(login) < 3:
-        return "Ошибка: логин слишком короткий"
-
     if not password:
         return "Ошибка: пустой пароль"
 
@@ -33,16 +30,8 @@ def register(login, password, email):
         "email": email
     })
 
-    return "Регистрация прошла успешно!"  # изменено
-
-
-def login_user(login, password):
-    for user in users:
-        if user["login"] == login and user["password"] == password:
-            return "Успешный вход"
-    return "Ошибка входа"
+    return "Успешная регистрация"
 
 
 # тест
-print(register("user2", "123456", "test2@mail.com"))
-print(login_user("user2", "123456"))
+print(register("user1", "123456", "test@mail.com"))
