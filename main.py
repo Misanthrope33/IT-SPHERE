@@ -1,18 +1,36 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+users = []
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+def register(login, password, email):
+    if not login:
+        return "Ошибка: пустой логин"
 
-def add(x, y):
-    return x + y
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-    print(add(3, 2))
+    if not password:
+        return "Ошибка: пустой пароль"
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    if len(password) < 6:
+        return "Ошибка: пароль слишком короткий"
+
+    if not email:
+        return "Ошибка: пустой email"
+
+    if "@" not in email:
+        return "Ошибка: некорректный email"
+
+    if not login.isalnum():
+        return "Ошибка: недопустимые символы"
+
+    for user in users:
+        if user["login"] == login:
+            return "Пользователь уже существует"
+
+    users.append({
+        "login": login,
+        "password": password,
+        "email": email
+    })
+
+    return "Успешная регистрация"
+
+
+print(register("user1", "123456", "test@mail.com"))
